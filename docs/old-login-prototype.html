@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RuralCare Connect</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#14704f;--green-dark:#0f4d39;--green-light:#e6f6ee;--blue:#1558c0;--blue-light:#e8f0fe;
+        --ink:#0f1f3d;--muted:#5b6b7f;--border:#d7e2dd}
+  body{font-family:"Segoe UI","Noto Sans Tamil",Roboto,Arial,sans-serif;color:var(--ink);min-height:100vh}
+  .page{position:relative;min-height:100vh;overflow:hidden;
+    background:linear-gradient(180deg,#e3f2ea 0%,#bfe0cf 45%,#5f9a73 72%,#2f6b45 100%)}
+  .page::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-8%;height:42%;
+    background:radial-gradient(ellipse at 30% 100%,#3c7d52 0 55%,transparent 56%),
+               radial-gradient(ellipse at 75% 100%,#2c6a43 0 50%,transparent 51%)}
+  .leaf{position:absolute;top:-60px;left:-40px;width:260px;height:260px;border-radius:0 100% 0 100%;
+    background:#8cc5a3;opacity:.55;transform:rotate(10deg)}
+  /* light background used by the role screen */
+  .page.light{background:linear-gradient(180deg,#f6faf8 0%,#e3f2ea 100%)}
+  .page.light::before,.page.light .leaf{display:none}
+
+  .content{position:relative;z-index:2}
+  .lang-box{position:absolute;top:18px;right:22px;z-index:5;width:auto}
+
+  .logo-mark{width:58px;height:58px;border-radius:16px;background:var(--green);color:#fff;
+    display:grid;place-items:center;font-size:34px;font-weight:700}
+  .logo-text{font-size:30px;font-weight:700;line-height:1.05;color:var(--green-dark)}
+  .small-logo .logo-mark{width:44px;height:44px;font-size:26px;border-radius:12px}
+  .small-logo .logo-text{font-size:22px;color:var(--ink)}
+  .tagline{font-size:20px;font-weight:500;line-height:1.4}
+  .features li{display:flex;align-items:center;gap:12px;font-weight:600;color:#fff;
+    text-shadow:0 1px 3px rgba(0,0,0,.4);margin-bottom:12px}
+  .features .ic{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--green);
+    display:grid;place-items:center;font-size:20px;text-shadow:none;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+
+  .login-card{max-width:400px;width:100%;border:0;border-radius:18px;box-shadow:0 12px 40px rgba(15,60,40,.18)}
+  .reg-card{max-width:760px;border:0;border-radius:18px;box-shadow:0 12px 40px rgba(15,60,40,.18)}
+  .input-group-text{background:#fff;color:var(--muted)}
+  .icon-left .input-group-text{border-right:0}
+  .icon-left .form-control{border-left:0}
+  .form-control:focus,.form-select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(20,112,79,.15)}
+  .btn-green{background:var(--green);color:#fff;font-weight:700}
+  .btn-green:hover{background:var(--green-dark);color:#fff}
+  .btn-outline-green{border:1px solid var(--border);font-weight:700;color:var(--ink);background:#fff}
+  .btn-outline-green:hover{border-color:var(--green);color:var(--green)}
+  .form-check-input:checked{background-color:var(--green);border-color:var(--green)}
+  a.link-green{color:var(--green);font-weight:700;text-decoration:none;cursor:pointer}
+  .or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}
+  .or::before,.or::after{content:"";flex:1;height:1px;background:var(--border)}
+  .section-title{font-size:15px;font-weight:700;color:var(--green);border-bottom:1px solid var(--border);
+    padding-bottom:6px;margin:6px 0 14px}
+  .form-label{font-size:13px;font-weight:600}
+
+  /* ---------- role screen ---------- */
+  .topbar{background:#fff;border-bottom:1px solid #e1e8e5}
+  .steps{display:flex;align-items:center;justify-content:center}
+  .steps .dot{width:10px;height:10px;border-radius:50%;background:#d9e3de}
+  .steps .dot.on{background:var(--green)}
+  .steps .bar{width:36px;height:3px;background:#d9e3de}
+  .steps .bar.on{background:var(--green)}
+  .role-card{height:100%;background:#fff;border:2px solid transparent;border-radius:16px;padding:26px 18px;
+    text-align:center;cursor:pointer;transition:.18s;box-shadow:0 4px 18px rgba(15,60,40,.08)}
+  .role-card:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(15,60,40,.14)}
+  .role-card.active{background:var(--green-light);border-color:var(--green)}
+  .role-ic{width:84px;height:84px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;font-size:40px}
+  .ic-patient{background:#d5f0e1;color:var(--green)}
+  .ic-doctor,.ic-admin{background:var(--blue-light);color:var(--blue)}
+  .role-card h3{font-size:20px;font-weight:700;margin-bottom:8px}
+  .role-card p{font-size:14px;color:#2f3f55;min-height:64px;margin-bottom:14px}
+  .arrow{width:38px;height:38px;border-radius:50%;margin:0 auto;display:grid;place-items:center;
+    background:#eef2f5;color:var(--ink);font-size:18px;transition:.18s}
+  .role-card.active .arrow{background:var(--green);color:#fff}
+  .btn-continue{background:var(--green);color:#fff;font-weight:700;padding:12px 40px;border-radius:10px}
+  .btn-continue:hover{background:var(--green-dark);color:#fff}
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <span class="leaf"></span>
+
+  <select id="lang" class="form-select form-select-sm lang-box" aria-label="Language">
+    <option value="en">English</option>
+    <option value="ta">தமிழ்</option>
+  </select>
+
+  <!-- ===================== 1. LOGIN VIEW ===================== -->
+  <div id="loginView" class="container content py-5 d-flex align-items-center" style="min-height:100vh">
+    <div class="row align-items-center g-5 w-100">
+
+      <div class="col-lg-6 text-center text-lg-start">
+        <div class="d-flex align-items-center gap-3 mb-3 justify-content-center justify-content-lg-start">
+          <div class="logo-mark">+</div>
+          <div class="logo-text">RuralCare<br>Connect</div>
+        </div>
+        <p class="tagline mb-4" data-i18n="tagline"></p>
+        <ul class="features list-unstyled d-none d-lg-block mb-0">
+          <li><span class="ic"><i class="bi bi-calendar-check"></i></span><span data-i18n="f1"></span></li>
+          <li><span class="ic"><i class="bi bi-people"></i></span><span data-i18n="f2"></span></li>
+          <li><span class="ic"><i class="bi bi-file-medical"></i></span><span data-i18n="f3"></span></li>
+          <li><span class="ic"><i class="bi bi-bar-chart"></i></span><span data-i18n="f4"></span></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-6 d-flex justify-content-center">
+        <form class="card login-card p-4" id="loginForm" novalidate>
+          <h2 class="text-center fs-3 fw-bold mb-1" data-i18n="welcome"></h2>
+          <p class="text-center text-secondary small mb-4" data-i18n="welcomeSub"></p>
+
+          <div class="mb-3">
+            <div class="input-group icon-left">
+              <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+              <input type="text" id="username" class="form-control py-2" autocomplete="username" data-i18n-ph="user">
+              <div class="invalid-feedback" data-i18n="errUser"></div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="input-group icon-left">
+              <span class="input-group-text"><i class="bi bi-lock"></i></span>
+              <input type="password" id="password" class="form-control py-2" autocomplete="current-password" data-i18n-ph="pass">
+              <button type="button" class="btn btn-outline-secondary" id="toggle" tabindex="-1" style="border-color:var(--border)">
+                <i class="bi bi-eye" id="eye"></i>
+              </button>
+              <div class="invalid-feedback" data-i18n="errPass"></div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center small mb-3">
+            <div class="form-check mb-0">
+              <input class="form-check-input" type="checkbox" id="remember" checked>
+              <label class="form-check-label" for="remember" data-i18n="remember"></label>
+            </div>
+            <a href="#" class="text-primary fw-semibold text-decoration-none" data-i18n="forgot"></a>
+          </div>
+
+          <button type="submit" class="btn btn-green py-2" data-i18n="login"></button>
+          <div class="or my-3"><span data-i18n="or"></span></div>
+          <button type="button" class="btn btn-outline-green py-2" onclick="showView('register')" data-i18n="create"></button>
+
+          <p class="text-center small text-secondary mt-3 mb-0">
+            <span data-i18n="noAcc"></span> <a class="link-green" onclick="showView('register')" data-i18n="regHere"></a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 2. REGISTER VIEW ===================== -->
+  <div id="registerView" class="container content py-4 d-none">
+    <div class="d-flex justify-content-between align-items-center mb-3" style="padding-right:110px">
+      <button type="button" class="btn btn-light border" onclick="showView('login')" aria-label="Back"><i class="bi bi-arrow-left"></i></button>
+      <div class="d-flex align-items-center gap-2 small-logo">
+        <div class="logo-mark">+</div><div class="logo-text">RuralCare Connect</div>
+      </div>
+      <span></span>
+    </div>
+
+    <form class="card reg-card mx-auto p-4" id="regForm" novalidate>
+      <h2 class="text-center fs-3 fw-bold mb-1" data-i18n="title"></h2>
+      <p class="text-center text-secondary small mb-4" data-i18n="sub"></p>
+
+      <div class="section-title" data-i18n="secPersonal"></div>
+      <div class="row g-3 mb-3">
+        <div class="col-12">
+          <label class="form-label" for="fullName" data-i18n="name"></label>
+          <input type="text" class="form-control" id="fullName" required>
+          <div class="invalid-feedback" data-i18n="req"></div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="dob" data-i18n="dob"></label>
+          <input type="date" class="form-control" id="dob" required>
+          <div class="invalid-feedback" data-i18n="req"></div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="gender" data-i18n="gender"></label>
+          <select class="form-select" id="gender" required>
+            <option value="" data-i18n="select"></option>
+            <option value="M" data-i18n="male"></option>
+            <option value="F" data-i18n="female"></option>
+            <option value="O" data-i18n="other"></option>
+          </select>
+          <div class="invalid-feedback" data-i18n="req"></div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="blood" data-i18n="blood"></label>
+          <select class="form-select" id="blood">
+            <option value="" data-i18n="select"></option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-title" data-i18n="secContact"></div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label" for="phone" data-i18n="phone"></label>
+          <div class="input-group has-validation">
+            <span class="input-group-text">+91</span>
+            <input type="tel" class="form-control" id="phone" pattern="[0-9]{10}" maxlength="10" required>
+            <div class="invalid-feedback" data-i18n="errPhone"></div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="email" data-i18n="email"></label>
+          <input type="email" class="form-control" id="email">
+          <div class="invalid-feedback" data-i18n="errEmail"></div>
+        </div>
+      </div>
+
+      <div class="section-title" data-i18n="secAddress"></div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label" for="village" data-i18n="village"></label>
+          <input type="text" class="form-control" id="village" required>
+          <div class="invalid-feedback" data-i18n="req"></div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="district" data-i18n="district"></label>
+          <input type="text" class="form-control" id="district" required>
+          <div class="invalid-feedback" data-i18n="req"></div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="state" data-i18n="state"></label>
+          <select class="form-select" id="state" required>
+            <option value="" data-i18n="select"></option>
+            <option>Tamil Nadu</option><option>Maharashtra</option><option>Kerala</option>
+            <option>Karnataka</option><option>Andhra Pradesh</option><option>Telangana</option>
+            <option>Other</option>
+          </select>
+          <div class="invalid-feedback" data-i18n="req"></div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="pin" data-i18n="pin"></label>
+          <input type="text" class="form-control" id="pin" pattern="[0-9]{6}" maxlength="6" required>
+          <div class="invalid-feedback" data-i18n="errPin"></div>
+        </div>
+      </div>
+
+      <div class="section-title" data-i18n="secSecurity"></div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label" for="pw" data-i18n="pass"></label>
+          <input type="password" class="form-control" id="pw" minlength="6" required>
+          <div class="invalid-feedback" data-i18n="errPass"></div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="pw2" data-i18n="pass2"></label>
+          <input type="password" class="form-control" id="pw2" required>
+          <div class="invalid-feedback" data-i18n="errMatch"></div>
+        </div>
+      </div>
+
+      <div class="form-check mb-4">
+        <input class="form-check-input" type="checkbox" id="terms" required>
+        <label class="form-check-label small" for="terms" data-i18n="terms"></label>
+        <div class="invalid-feedback" data-i18n="req"></div>
+      </div>
+
+      <button type="submit" class="btn btn-green py-2 w-100" data-i18n="submit"></button>
+      <p class="text-center small text-secondary mt-3 mb-0">
+        <span data-i18n="have"></span> <a class="link-green" onclick="showView('login')" data-i18n="loginLink"></a>
+      </p>
+    </form>
+  </div>
+
+  <!-- ===================== 3. ROLE VIEW ===================== -->
+  <div id="roleView" class="d-none content">
+    <div class="topbar py-3">
+      <div class="container d-flex align-items-center small-logo gap-2">
+        <div class="logo-mark">+</div><div class="logo-text">RuralCare Connect</div>
+      </div>
+    </div>
+
+    <div class="container py-4" style="max-width:960px">
+      <div class="d-flex align-items-center mb-4">
+        <button type="button" class="btn btn-light border rounded-circle" style="width:42px;height:42px"
+                onclick="showView('login')" aria-label="Back"><i class="bi bi-arrow-left"></i></button>
+        <div class="steps flex-grow-1" style="margin-right:42px">
+          <span class="dot on"></span><span class="bar on"></span>
+          <span class="dot"></span><span class="bar"></span>
+          <span class="dot"></span><span class="bar"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+
+      <div class="text-center mb-4">
+        <h1 class="fw-bold fs-2 mb-2" data-i18n="roleTitle"></h1>
+        <p class="text-secondary mb-0" data-i18n="roleSub"></p>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-md-4">
+          <div class="role-card active" data-role="patient" tabindex="0">
+            <div class="role-ic ic-patient"><i class="bi bi-person-fill"></i></div>
+            <h3 data-i18n="patient"></h3>
+            <p data-i18n="patientDesc"></p>
+            <div class="arrow"><i class="bi bi-arrow-right"></i></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="role-card" data-role="doctor" tabindex="0">
+            <div class="role-ic ic-doctor">🩺</div>
+            <h3 data-i18n="doctor"></h3>
+            <p data-i18n="doctorDesc"></p>
+            <div class="arrow"><i class="bi bi-arrow-right"></i></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="role-card" data-role="admin" tabindex="0">
+            <div class="role-ic ic-admin"><i class="bi bi-hospital"></i></div>
+            <h3 data-i18n="admin"></h3>
+            <p data-i18n="adminDesc"></p>
+            <div class="arrow"><i class="bi bi-arrow-right"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <button type="button" class="btn btn-continue" id="continueBtn" data-i18n="continue"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // ---------- translations (English + Tamil) ----------
+  const T = {
+    en:{tagline:"Accessible Healthcare<br>for a Healthier Tomorrow",
+        f1:"Easy Appointments",f2:"Access to Specialists",f3:"Digital Health Records",f4:"Better Rural Healthcare",
+        welcome:"Welcome Back",welcomeSub:"Login to continue to RuralCare Connect",
+        user:"Email or Phone Number",pass:"Password",
+        errUser:"Enter a valid email or 10-digit phone number.",errPass:"Password must be at least 6 characters.",
+        remember:"Remember me",forgot:"Forgot password?",login:"Login",or:"OR",create:"Create an Account",
+        noAcc:"Don't have an account?",regHere:"Register here",
+        title:"Create Your Account",sub:"Fill in your details to get started",
+        secPersonal:"Personal Details",name:"Full Name",dob:"Date of Birth",gender:"Gender",select:"Select",
+        male:"Male",female:"Female",other:"Other",blood:"Blood Group (optional)",
+        secContact:"Contact Details",phone:"Phone Number",email:"Email (optional)",
+        secAddress:"Address",village:"Village / Town",district:"District",state:"State",pin:"Pincode",
+        secSecurity:"Security",pass2:"Confirm Password",
+        terms:"I agree to the Terms & Privacy Policy",submit:"Create Account",
+        have:"Already have an account?",loginLink:"Login",
+        req:"This field is required.",errPhone:"Enter a valid 10-digit phone number.",errEmail:"Enter a valid email address.",
+        errPin:"Enter a valid 6-digit pincode.",errMatch:"Passwords do not match.",
+        roleTitle:"Select Your Role",roleSub:"Choose how you want to use RuralCare Connect",
+        patient:"Patient",patientDesc:"Book appointments, view medical records and manage your health.",
+        doctor:"Doctor",doctorDesc:"Manage appointments, view patient records and provide care.",
+        admin:"Hospital Admin",adminDesc:"Manage staff, services, appointments and hospital operations.",
+        continue:"Continue"},
+    ta:{tagline:"ஆரோக்கியமான நாளைக்கான<br>எளிதில் அணுகக்கூடிய சுகாதாரம்",
+        f1:"எளிய முன்பதிவு",f2:"சிறப்பு மருத்துவர்கள் அணுகல்",f3:"டிஜிட்டல் மருத்துவ பதிவுகள்",f4:"சிறந்த கிராமப்புற சுகாதாரம்",
+        welcome:"மீண்டும் வருக",welcomeSub:"தொடர RuralCare Connect-இல் உள்நுழையவும்",
+        user:"மின்னஞ்சல் அல்லது தொலைபேசி எண்",pass:"கடவுச்சொல்",
+        errUser:"சரியான மின்னஞ்சல் அல்லது 10 இலக்க தொலைபேசி எண்ணை உள்ளிடவும்.",errPass:"கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்.",
+        remember:"என்னை நினைவில் வைத்துக்கொள்",forgot:"கடவுச்சொல் மறந்துவிட்டதா?",login:"உள்நுழை",or:"அல்லது",create:"கணக்கை உருவாக்கு",
+        noAcc:"கணக்கு இல்லையா?",regHere:"இங்கே பதிவு செய்யவும்",
+        title:"உங்கள் கணக்கை உருவாக்குங்கள்",sub:"தொடங்க உங்கள் விவரங்களை நிரப்பவும்",
+        secPersonal:"தனிப்பட்ட விவரங்கள்",name:"முழு பெயர்",dob:"பிறந்த தேதி",gender:"பாலினம்",select:"தேர்ந்தெடுக்கவும்",
+        male:"ஆண்",female:"பெண்",other:"மற்றவை",blood:"இரத்த வகை (விருப்பத்திற்குரியது)",
+        secContact:"தொடர்பு விவரங்கள்",phone:"தொலைபேசி எண்",email:"மின்னஞ்சல் (விருப்பத்திற்குரியது)",
+        secAddress:"முகவரி",village:"கிராமம் / நகரம்",district:"மாவட்டம்",state:"மாநிலம்",pin:"அஞ்சல் குறியீடு",
+        secSecurity:"பாதுகாப்பு",pass2:"கடவுச்சொல்லை உறுதிப்படுத்துக",
+        terms:"நான் விதிமுறைகள் மற்றும் தனியுரிமைக் கொள்கையை ஏற்கிறேன்",submit:"கணக்கை உருவாக்கு",
+        have:"ஏற்கனவே கணக்கு உள்ளதா?",loginLink:"உள்நுழைக",
+        req:"இது அவசியம்.",errPhone:"சரியான 10 இலக்க தொலைபேசி எண்ணை உள்ளிடவும்.",errEmail:"சரியான மின்னஞ்சலை உள்ளிடவும்.",
+        errPin:"சரியான 6 இலக்க அஞ்சல் குறியீட்டை உள்ளிடவும்.",errMatch:"கடவுச்சொற்கள் பொருந்தவில்லை.",
+        roleTitle:"உங்கள் பங்கைத் தேர்ந்தெடுக்கவும்",roleSub:"RuralCare Connect-ஐ எவ்வாறு பயன்படுத்த விரும்புகிறீர்கள் என்பதைத் தேர்ந்தெடுக்கவும்",
+        patient:"நோயாளி",patientDesc:"சந்திப்புகளை முன்பதிவு செய்யுங்கள், மருத்துவ பதிவுகளைப் பார்த்து உங்கள் ஆரோக்கியத்தை நிர்வகியுங்கள்.",
+        doctor:"மருத்துவர்",doctorDesc:"சந்திப்புகளை நிர்வகியுங்கள், நோயாளி பதிவுகளைப் பார்த்து சிகிச்சை அளியுங்கள்.",
+        admin:"மருத்துவமனை நிர்வாகி",adminDesc:"பணியாளர்கள், சேவைகள், சந்திப்புகள் மற்றும் மருத்துவமனை செயல்பாடுகளை நிர்வகியுங்கள்.",
+        continue:"தொடரவும்"}
+  };
+
+  const sel = document.getElementById('lang');
+  function setLang(l){
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-i18n]').forEach(el => el.innerHTML = T[l][el.dataset.i18n]);
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = T[l][el.dataset.i18nPh]);
+    sel.value = l;
+    localStorage.setItem('rc_lang', l);
+  }
+  sel.addEventListener('change', () => setLang(sel.value));
+  setLang(localStorage.getItem('rc_lang') || 'en');
+
+  // ---------- switch between Login / Register / Role screens ----------
+  function showView(v){
+    ['login','register','role'].forEach(n =>
+      document.getElementById(n + 'View').classList.toggle('d-none', n !== v));
+    document.getElementById('page').classList.toggle('light', v === 'role');
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- LOGIN ----------
+  const pass = document.getElementById('password');
+  const user = document.getElementById('username');
+  document.getElementById('toggle').addEventListener('click', () => {
+    const show = pass.type === 'password';
+    pass.type = show ? 'text' : 'password';
+    document.getElementById('eye').className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
+  });
+  document.getElementById('loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const okUser = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(user.value.trim()) || /^\d{10}$/.test(user.value.trim());
+    const okPass = pass.value.length >= 6;
+    user.classList.toggle('is-invalid', !okUser);
+    pass.classList.toggle('is-invalid', !okPass);
+    if (okUser && okPass) {
+      // TODO: call your login API here, then:
+      showView('role');
+    }
+  });
+
+  // ---------- REGISTER ----------
+  const form = document.getElementById('regForm');
+  const pw = document.getElementById('pw'), pw2 = document.getElementById('pw2');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    pw2.setCustomValidity(pw.value === pw2.value ? '' : 'mismatch');
+    if (!form.checkValidity()) { form.classList.add('was-validated'); return; }
+    const data = {
+      name: fullName.value.trim(), dob: dob.value, gender: gender.value, blood: blood.value,
+      phone: phone.value, email: email.value.trim(),
+      village: village.value.trim(), district: district.value.trim(), state: state.value, pin: pin.value
+    };
+    // TODO: POST `data` + password to your registration API
+    console.log('Register payload:', data);
+    form.reset(); form.classList.remove('was-validated');
+    showView('login');
+  });
+  pw.addEventListener('input', () => pw2.setCustomValidity(''));
+  pw2.addEventListener('input', () => pw2.setCustomValidity(pw.value === pw2.value ? '' : 'mismatch'));
+
+  // ---------- ROLE SELECTION ----------
+  const cards = document.querySelectorAll('.role-card');
+  let selectedRole = 'patient';
+  function choose(card){
+    cards.forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    selectedRole = card.dataset.role;
+  }
+  cards.forEach(card => {
+    card.addEventListener('click', () => choose(card));
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(card); } });
+  });
+  const pages = { patient:'patient.html', doctor:'doctor.html', admin:'admin.html' };  // create these next
+  document.getElementById('continueBtn').addEventListener('click', () => {
+    localStorage.setItem('rc_role', selectedRole);
+    window.location.href = pages[selectedRole];
+  });
+</script>
+</body>
+</html>

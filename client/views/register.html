@@ -1,0 +1,119 @@
+  <!-- ===================== 2. REGISTER VIEW ===================== -->
+  <div id="registerView" class="container content py-4 d-none">
+    <div class="d-flex justify-content-between align-items-center mb-3" style="padding-right:110px">
+      <button type="button" class="btn btn-light border" onclick="showView('login')" aria-label="Back"><i class="bi bi-arrow-left"></i></button>
+      <div class="d-flex align-items-center gap-2 small-logo">
+        <div class="logo-mark">+</div><div class="logo-text">RuralCare Connect</div>
+      </div>
+      <span></span>
+    </div>
+
+    <form class="card reg-card mx-auto p-4" id="regForm" novalidate>
+      <h2 class="text-center fs-3 fw-bold mb-1" data-i18n="title"></h2>
+      <p class="text-center text-secondary small mb-4" data-i18n="sub"></p>
+
+      <div class="section-title" data-i18n="secPersonal"></div>
+      <div class="row g-3 mb-3">
+        <div class="col-12">
+          <label class="form-label" for="fullName" data-i18n="name"></label>
+          <input type="text" class="form-control" id="fullName" required>
+          <div class="invalid-feedback" data-i18n="req"></div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="dob" data-i18n="dob"></label>
+          <input type="date" class="form-control" id="dob" required>
+          <div class="invalid-feedback" data-i18n="req"></div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="gender" data-i18n="gender"></label>
+          <select class="form-select" id="gender" required>
+            <option value="" data-i18n="select"></option>
+            <option value="M" data-i18n="male"></option>
+            <option value="F" data-i18n="female"></option>
+            <option value="O" data-i18n="other"></option>
+          </select>
+          <div class="invalid-feedback" data-i18n="req"></div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="blood" data-i18n="blood"></label>
+          <select class="form-select" id="blood">
+            <option value="" data-i18n="select"></option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-title" data-i18n="secContact"></div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label" for="phone" data-i18n="phone"></label>
+          <div class="input-group has-validation">
+            <span class="input-group-text">+91</span>
+            <input type="tel" class="form-control" id="phone" pattern="[0-9]{10}" maxlength="10" required>
+            <div class="invalid-feedback" data-i18n="errPhone"></div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="email" data-i18n="email"></label>
+          <input type="email" class="form-control" id="email">
+          <div class="invalid-feedback" data-i18n="errEmail"></div>
+        </div>
+      </div>
+
+      <div class="section-title" data-i18n="secAddress"></div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label" for="village" data-i18n="village"></label>
+          <input type="text" class="form-control" id="village" required>
+          <div class="invalid-feedback" data-i18n="req"></div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="district" data-i18n="district"></label>
+          <input type="text" class="form-control" id="district" required>
+          <div class="invalid-feedback" data-i18n="req"></div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="state" data-i18n="state"></label>
+          <select class="form-select" id="state" required>
+            <option value="" data-i18n="select"></option>
+            <option>Tamil Nadu</option><option>Maharashtra</option><option>Kerala</option>
+            <option>Karnataka</option><option>Andhra Pradesh</option><option>Telangana</option>
+            <option>Other</option>
+          </select>
+          <div class="invalid-feedback" data-i18n="req"></div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="pin" data-i18n="pin"></label>
+          <input type="text" class="form-control" id="pin" pattern="[0-9]{6}" maxlength="6" required>
+          <div class="invalid-feedback" data-i18n="errPin"></div>
+        </div>
+      </div>
+
+      <div class="section-title" data-i18n="secSecurity"></div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label" for="pw" data-i18n="pass"></label>
+          <input type="password" class="form-control" id="pw" minlength="6" required>
+          <div class="invalid-feedback" data-i18n="errPass"></div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="pw2" data-i18n="pass2"></label>
+          <input type="password" class="form-control" id="pw2" required>
+          <div class="invalid-feedback" data-i18n="errMatch"></div>
+        </div>
+      </div>
+
+      <div class="form-check mb-4">
+        <input class="form-check-input" type="checkbox" id="terms" required>
+        <label class="form-check-label small" for="terms" data-i18n="terms"></label>
+        <div class="invalid-feedback" data-i18n="req"></div>
+      </div>
+
+      <div id="regErr" class="alert alert-danger py-2 small d-none" role="alert"></div>
+      <button type="submit" class="btn btn-green py-2 w-100" data-i18n="submit"></button>
+      <p class="text-center small text-secondary mt-3 mb-0">
+        <span data-i18n="have"></span> <a class="link-green" onclick="showView('login')" data-i18n="loginLink"></a>
+      </p>
+    </form>
+  </div>

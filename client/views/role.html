@@ -1,0 +1,59 @@
+  <!-- ===================== 3. ROLE VIEW ===================== -->
+  <div id="roleView" class="d-none content">
+    <div class="topbar py-3">
+      <div class="container d-flex align-items-center small-logo gap-2">
+        <div class="logo-mark">+</div><div class="logo-text">RuralCare Connect</div>
+      </div>
+    </div>
+
+    <div class="container py-4" style="max-width:960px">
+      <div class="d-flex align-items-center mb-4">
+        <button type="button" class="btn btn-light border rounded-circle" style="width:42px;height:42px"
+                onclick="showView('login')" aria-label="Back"><i class="bi bi-arrow-left"></i></button>
+        <div class="steps flex-grow-1" style="margin-right:42px">
+          <span class="dot on"></span><span class="bar on"></span>
+          <span class="dot"></span><span class="bar"></span>
+          <span class="dot"></span><span class="bar"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+
+      <div class="text-center mb-4">
+        <h1 class="fw-bold fs-2 mb-2" data-i18n="roleTitle"></h1>
+        <p class="text-secondary mb-0" data-i18n="roleSub"></p>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-md-4">
+          <div class="role-card active" data-role="patient" tabindex="0">
+            <div class="role-ic ic-patient"><i class="bi bi-person-fill"></i></div>
+            <h3 data-i18n="patient"></h3>
+            <p data-i18n="patientDesc"></p>
+            <div class="arrow"><i class="bi bi-arrow-right"></i></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="role-card" data-role="doctor" tabindex="0">
+            <div class="role-ic ic-doctor">🩺</div>
+            <h3 data-i18n="doctor"></h3>
+            <p data-i18n="doctorDesc"></p>
+            <div class="arrow"><i class="bi bi-arrow-right"></i></div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="role-card" data-role="admin" tabindex="0">
+            <div class="role-ic ic-admin"><i class="bi bi-hospital"></i></div>
+            <h3 data-i18n="admin"></h3>
+            <p data-i18n="adminDesc"></p>
+            <div class="arrow"><i class="bi bi-arrow-right"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-info text-center d-none" id="soonMsg" role="alert"></div>
+
+      <div class="text-center">
+        <button type="button" class="btn btn-continue" id="continueBtn" data-i18n="continue"></button>
+      </div>
+    </div>
+  </div>

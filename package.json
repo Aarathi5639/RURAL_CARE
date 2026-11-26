@@ -1,0 +1,20 @@
+{
+  "name": "ruralcare-connect",
+  "version": "1.0.0",
+  "description": "RuralCare Connect - rural healthcare platform (patient, doctor and admin workspaces)",
+  "private": true,
+  "main": "server/src/index.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/src/index.js",
+    "seed:reset": "node --disable-warning=ExperimentalWarning server/src/seed.js --reset",
+    "test": "node --disable-warning=ExperimentalWarning --test \"server/test/*.test.js\""
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

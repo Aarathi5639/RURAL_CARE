@@ -1,0 +1,203 @@
+  <!-- ===================== 4. PATIENT APP VIEW ===================== -->
+  <div id="patientView" class="d-none">
+    <header class="dtop py-2">
+      <div class="container-fluid px-3 px-lg-4 d-flex align-items-center gap-3">
+        <button class="btn btn-light border d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-label="Menu">
+          <i class="bi bi-list"></i>
+        </button>
+        <div class="d-flex align-items-center gap-2 me-lg-4">
+          <div class="logo-mark">+</div><div class="logo-text d-none d-sm-block">RuralCare Connect</div>
+        </div>
+
+        <div class="search-wrap d-none d-md-block">
+          <i class="bi bi-search"></i>
+          <input type="text" class="form-control search" data-i18n-ph="search">
+        </div>
+
+        <div class="ms-auto d-flex align-items-center gap-3">
+          <select id="lang2" class="form-select form-select-sm lang-sel" aria-label="Language">
+            <option value="en">English</option>
+            <option value="ta">தமிழ்</option>
+          </select>
+          <button class="bell" aria-label="Notifications"><i class="bi bi-bell"></i></button>
+          <div class="d-flex align-items-center gap-2 hdr-user" data-pane="prof">
+            <div class="avatar" id="avatar">PS</div>
+            <div class="d-none d-sm-block lh-sm">
+              <div class="fw-bold small" id="userName">Pratiksha Sharma</div>
+              <div class="text-secondary" style="font-size:12px" data-i18n="patient"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="d-flex">
+      <aside class="sidebar d-none d-lg-flex" id="sideNav"></aside>
+
+      <div class="offcanvas offcanvas-start" tabindex="-1" id="menu" style="width:260px">
+        <div class="offcanvas-header">
+          <div class="d-flex align-items-center gap-2 small-logo"><div class="logo-mark">+</div><div class="logo-text">RuralCare Connect</div></div>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column p-3" id="mobNav"></div>
+      </div>
+
+      <!-- ---------- FIND SPECIALISTS pane ---------- -->
+      <main class="main d-none" id="paneFind">
+        <h1 class="fs-3 fw-bold mb-1" data-i18n="fTitle"></h1>
+        <p class="text-secondary mb-3" data-i18n="fSub"></p>
+
+        <div class="row g-2 mb-3">
+          <div class="col-md">
+            <div class="search-wrap" style="max-width:none">
+              <i class="bi bi-search"></i>
+              <input type="text" id="fQuery" class="form-control py-2" style="padding-left:38px" data-i18n-ph="fPh">
+            </div>
+          </div>
+          <div class="col-md-3"><select id="fSpecSel" class="form-select py-2"></select></div>
+          <div class="col-md-auto"><button type="button" id="fSearchBtn" class="btn btn-green py-2 px-4 w-100" data-i18n="fSearch"></button></div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-lg-3">
+            <div class="card-x spec-list">
+              <div class="fw-bold mb-2 px-2" data-i18n="fSpecs"></div>
+              <div id="specList"></div>
+            </div>
+          </div>
+          <div class="col-lg-9" id="docList"></div>
+        </div>
+      </main>
+
+      <!-- ---------- BOOK APPOINTMENT pane ---------- -->
+      <main class="main d-none" id="paneBook">
+        <h1 class="fs-3 fw-bold mb-1" data-i18n="bTitle"></h1>
+        <p class="text-secondary mb-3" data-i18n="bSub"></p>
+        <div class="card-x mb-3"><div class="stepper" id="bkStepper"></div></div>
+        <div class="card-x p-3 p-md-4" id="bkBody"></div>
+      </main>
+
+      <!-- ---------- MEDICAL HISTORY pane ---------- -->
+      <main class="main d-none" id="paneHist">
+        <h1 class="fs-3 fw-bold mb-1" data-i18n="hTitle"></h1>
+        <p class="text-secondary mb-3" data-i18n="hSub"></p>
+        <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between mb-3">
+          <div class="d-flex flex-wrap gap-2" id="hTabs"></div>
+          <div class="search-wrap" style="max-width:300px">
+            <i class="bi bi-search"></i>
+            <input type="text" id="hQ" class="form-control py-2" style="padding-left:38px" data-i18n-ph="hSearchPh">
+          </div>
+        </div>
+        <div class="card-x px-3 px-md-4 py-2" id="hList"></div>
+      </main>
+
+      <!-- ---------- NEARBY HOSPITALS pane ---------- -->
+      <main class="main d-none" id="paneHosp">
+        <h1 class="fs-3 fw-bold mb-1" data-i18n="hpTitle"></h1>
+        <p class="text-secondary mb-3" data-i18n="hpSub"></p>
+
+        <div class="emerg mb-3">
+          <div class="ei"><i class="bi bi-truck-front-fill"></i></div>
+          <div class="flex-grow-1 fw-semibold" data-i18n="hpEmerg"></div>
+          <a class="btn btn-red" href="tel:108"><i class="bi bi-telephone-fill"></i> <span data-i18n="hpCall108"></span></a>
+        </div>
+
+        <div class="row g-2 mb-2">
+          <div class="col-md">
+            <div class="search-wrap" style="max-width:none">
+              <i class="bi bi-search"></i>
+              <input type="text" id="hpQ" class="form-control py-2" style="padding-left:38px" data-i18n-ph="hpPh">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <select id="hpType" class="form-select py-2">
+              <option value="all" data-i18n="hpAllTypes"></option>
+              <option value="gov" data-i18n="ty_gov"></option>
+              <option value="chc" data-i18n="ty_chc"></option>
+              <option value="phc" data-i18n="ty_phc"></option>
+              <option value="priv" data-i18n="ty_priv"></option>
+            </select>
+          </div>
+        </div>
+        <div class="d-flex gap-2 flex-wrap mb-3">
+          <button type="button" class="fchip" data-hflt="open"><i class="bi bi-clock"></i> <span data-i18n="hpOpen"></span></button>
+          <button type="button" class="fchip" data-hflt="er"><i class="bi bi-heart-pulse"></i> <span data-i18n="hpEr"></span></button>
+        </div>
+
+        <div class="row g-3" id="hpList"></div>
+      </main>
+
+      <!-- ---------- MY APPOINTMENTS pane ---------- -->
+      <main class="main d-none" id="paneAppt">
+        <h1 class="fs-3 fw-bold mb-1" data-i18n="apTitle"></h1>
+        <p class="text-secondary mb-3" data-i18n="apSub"></p>
+        <div class="d-flex flex-wrap gap-2 mb-3" id="apTabs"></div>
+        <div class="card-x p-3 p-md-4" id="apList"></div>
+      </main>
+
+      <!-- ---------- HEALTH TIPS pane ---------- -->
+      <main class="main d-none" id="paneTips">
+        <h1 class="fs-3 fw-bold mb-1" data-i18n="tpTitle"></h1>
+        <p class="text-secondary mb-3" data-i18n="tpSub"></p>
+        <div class="card-x tip-day" id="tipDay"></div>
+        <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between mb-3">
+          <div class="d-flex flex-wrap gap-2" id="tpTabs"></div>
+          <div class="search-wrap" style="max-width:280px">
+            <i class="bi bi-search"></i>
+            <input type="text" id="tpQ" class="form-control py-2" style="padding-left:38px" data-i18n-ph="tpPh">
+          </div>
+        </div>
+        <div class="row g-3" id="tpList"></div>
+        <p class="small text-secondary mt-3 mb-0" data-i18n="tpDisc"></p>
+      </main>
+
+      <!-- ---------- PROFILE pane ---------- -->
+      <main class="main d-none" id="paneProf">
+        <h1 class="fs-3 fw-bold mb-1" data-i18n="prTitle"></h1>
+        <p class="text-secondary mb-3" data-i18n="prSub"></p>
+        <div id="prBody"></div>
+      </main>
+
+      <!-- ---------- DASHBOARD pane ---------- -->
+      <main class="main d-none" id="paneDash">
+        <div class="row g-3 align-items-center mb-4">
+          <div class="col-md">
+            <h1 class="fs-3 fw-bold mb-1"><span data-i18n="dWelcome"></span> <span id="welcomeName">Pratiksha Sharma</span></h1>
+            <p class="text-secondary small mb-0" data-i18n="dWelcomeSub"></p>
+          </div>
+          <div class="col-md-auto">
+            <div class="card-x date-box">
+              <div class="date-ic"><i class="bi bi-calendar-event"></i></div>
+              <div class="lh-sm">
+                <div class="small text-secondary" id="dayName"></div>
+                <div class="fw-bold" id="fullDate"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-xl-3"><div class="card-x stat">
+            <div class="stat-ic s-green"><i class="bi bi-calendar-check"></i></div>
+            <div class="num" id="stUp">2</div><div class="lbl" data-i18n="stUpcoming"></div></div></div>
+          <div class="col-6 col-xl-3"><div class="card-x stat">
+            <div class="stat-ic s-blue"><i class="bi bi-calendar2-week"></i></div>
+            <div class="num" id="stPastN">4</div><div class="lbl" data-i18n="stPast"></div></div></div>
+          <div class="col-6 col-xl-3"><div class="card-x stat">
+            <div class="stat-ic s-orange"><i class="bi bi-capsule"></i></div>
+            <div class="num">3</div><div class="lbl" data-i18n="stRx"></div></div></div>
+          <div class="col-6 col-xl-3"><div class="card-x stat">
+            <div class="stat-ic s-purple"><i class="bi bi-person-lines-fill"></i></div>
+            <div class="num">0</div><div class="lbl" data-i18n="stRef"></div></div></div>
+        </div>
+
+        <div class="card-x p-3 p-md-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="fs-5 fw-bold mb-0" data-i18n="upTitle"></h2>
+            <a href="#" class="view-all" data-i18n="viewAll"></a>
+          </div>
+          <div id="apptList"></div>
+        </div>
+      </main>
+    </div>
+  </div>

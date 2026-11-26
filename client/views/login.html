@@ -1,0 +1,62 @@
+  <!-- ===================== 1. LOGIN VIEW ===================== -->
+  <div id="loginView" class="container content py-5 d-flex align-items-center" style="min-height:100vh">
+    <div class="row align-items-center g-5 w-100">
+
+      <div class="col-lg-6 text-center text-lg-start">
+        <div class="d-flex align-items-center gap-3 mb-3 justify-content-center justify-content-lg-start">
+          <div class="logo-mark">+</div>
+          <div class="logo-text">RuralCare<br>Connect</div>
+        </div>
+        <p class="tagline mb-4" data-i18n="tagline"></p>
+        <ul class="features list-unstyled d-none d-lg-block mb-0">
+          <li><span class="ic"><i class="bi bi-calendar-check"></i></span><span data-i18n="f1"></span></li>
+          <li><span class="ic"><i class="bi bi-people"></i></span><span data-i18n="f2"></span></li>
+          <li><span class="ic"><i class="bi bi-file-medical"></i></span><span data-i18n="f3"></span></li>
+          <li><span class="ic"><i class="bi bi-bar-chart"></i></span><span data-i18n="f4"></span></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-6 d-flex justify-content-center">
+        <form class="card login-card p-4" id="loginForm" novalidate>
+          <h2 class="text-center fs-3 fw-bold mb-1" data-i18n="welcome"></h2>
+          <p class="text-center text-secondary small mb-4" data-i18n="welcomeSub"></p>
+
+          <div class="mb-3">
+            <div class="input-group icon-left">
+              <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+              <input type="text" id="username" class="form-control py-2" autocomplete="username" data-i18n-ph="user">
+              <div class="invalid-feedback" data-i18n="errUser"></div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="input-group icon-left">
+              <span class="input-group-text"><i class="bi bi-lock"></i></span>
+              <input type="password" id="password" class="form-control py-2" autocomplete="current-password" data-i18n-ph="pass">
+              <button type="button" class="btn btn-outline-secondary" id="toggle" tabindex="-1" style="border-color:var(--border)">
+                <i class="bi bi-eye" id="eye"></i>
+              </button>
+              <div class="invalid-feedback" data-i18n="errPass"></div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center small mb-3">
+            <div class="form-check mb-0">
+              <input class="form-check-input" type="checkbox" id="remember" checked>
+              <label class="form-check-label" for="remember" data-i18n="remember"></label>
+            </div>
+            <a href="#" class="text-primary fw-semibold text-decoration-none" data-i18n="forgot"></a>
+          </div>
+
+          <div id="loginErr" class="alert alert-danger py-2 small d-none" role="alert"></div>
+          <button type="submit" class="btn btn-green py-2" data-i18n="login"></button>
+          <div class="or my-3"><span data-i18n="or"></span></div>
+          <button type="button" class="btn btn-outline-green py-2" onclick="showView('register')" data-i18n="create"></button>
+
+          <p class="text-center small text-secondary mt-3 mb-0">
+            <span data-i18n="noAcc"></span> <a class="link-green" onclick="showView('register')" data-i18n="regHere"></a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
