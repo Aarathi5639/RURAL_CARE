@@ -3,7 +3,7 @@
 (function () {
   const VIEWS = ['login', 'register', 'role', 'patient'];     // -> #views
   const MODALS = ['modals'];                                  // -> #modals
-  const SCRIPTS = ['i18n', 'data', 'dashboard', 'find', 'book', 'shell', 'api', 'auth', 'find-events',
+  const SCRIPTS = ['i18n', 'data', 'store', 'dashboard', 'find', 'book', 'shell', 'api', 'auth', 'find-events',
                    'book-events', 'history', 'hospitals', 'appointments', 'tips', 'profile', 'main'];
 
   const get = name => fetch(`views/${name}.html`).then(r => { if (!r.ok) throw new Error(name); return r.text(); });
@@ -19,6 +19,6 @@
     return SCRIPTS.reduce((p, n) => p.then(() => loadScript(n)), Promise.resolve());
   }).catch(err => {
     document.body.insertAdjacentHTML('afterbegin', '<p style="padding:2rem;font:16px sans-serif">Could not load the page (' + err.message +
-      '). Start the server with <b>npm start</b> and open <b>http://localhost:3000</b>.</p>');
+      '). Open this folder with VS Code <b>Live Server</b> (or run <b>npm start</b>) instead of double-clicking the file.</p>');
   });
 })();

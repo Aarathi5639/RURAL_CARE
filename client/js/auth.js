@@ -54,7 +54,6 @@
   });
 
   document.getElementById('continueBtn').addEventListener('click', () => {
-    localStorage.setItem('rc_role', selectedRole);
     if (selectedRole === 'patient') {
       bookReset();
       enterApp('book');

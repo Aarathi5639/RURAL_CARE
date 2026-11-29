@@ -10,6 +10,5 @@
   });
 
   // start
-  setLang(localStorage.getItem('rc_lang') || 'en');
-  detectApi().then(resumeSession);
+  setLang('en');
 

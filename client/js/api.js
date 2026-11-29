@@ -1,38 +1,8 @@
   // =====================================================
-  //  SERVER CONNECTION + SESSION  (all data is loaded from / saved to the /api)
+  //  SESSION + ACTIONS  (data comes from the in-memory lists in store.js)
   // =====================================================
-  const TOKEN_KEY = 'rc_token';
-  let API_BASE = null;        // '' = the server that served this page; otherwise the address where the server was found
-  async function detectApi(){
-    const where = location.protocol === 'file:' ? ['http://localhost:3000'] : ['', 'http://localhost:3000'];
-    for (const base of where) {                                   // works when the page is opened as a file or from Live Server too
-      try {
-        const r = await fetch(base + '/api/health', {cache:'no-store'});
-        if (r.ok && (await r.json()).ok === true) { API_BASE = base; break; }
-      } catch (err) {}
-    }
-    document.getElementById('srvBanner').classList.toggle('d-none', API_BASE !== null);
-    return API_BASE !== null;
-  }
   const blankProf = () => ({name:'', dob:'', gender:'', blood:'', phone:'', email:'', village:'', district:'', state:'', pin:'',
     allergy:'', cond:'', emName:'', emPhone:''});
-
-  async function api(method, path, body){
-    const tok = localStorage.getItem(TOKEN_KEY);
-    let res;
-    try {
-      if (API_BASE === null) await detectApi();                  // the server may have been started after the page was opened
-      if (API_BASE === null) throw new TypeError('server not found');
-      res = await fetch(API_BASE + '/api' + path, {method, body: body ? JSON.stringify(body) : undefined,
-        headers: {'Content-Type':'application/json', ...(tok ? {Authorization:'Bearer ' + tok} : {})}});
-    } catch (err) { throw Object.assign(new Error(T[L_()].netErr), {status:0}); }
-    let data = null; try { data = await res.json(); } catch (err) {}
-    if (!res.ok) {
-      if (res.status === 401 && tok && !path.startsWith('/auth/')) logout(data && data.error);     // session ended
-      throw Object.assign(new Error((data && data.error) || T[L_()].netErr), {status:res.status});
-    }
-    return data;
-  }
 
   const mapAppt = a => ({id:a.id, dt:parseYmd(a.date), doctor:a.doctor.name, spec:a.doctor.spec, place:a.doctor.hospitalId,
     time:a.time, status:a.status, reason:a.reason || ''});
@@ -61,7 +31,6 @@
 
   async function startSession(res){
     if (res.user.role !== 'patient') { showLoginError(T[L_()].soonWorkspace); return; }   // doctor / admin screens: next step
-    localStorage.setItem(TOKEN_KEY, res.token);
     await loadAll();
     bookReset();
     setLang(L_());                       // draw every page with the loaded data
@@ -72,7 +41,7 @@
     const btn = document.querySelector('#loginForm [type=submit]');
     btn.disabled = true; showLoginError('');
     try { await startSession(await api('POST', '/auth/login', {identifier, password})); }
-    catch (err) { localStorage.removeItem(TOKEN_KEY); showLoginError(err.message); }
+    catch (err) { showLoginError(err.message); }
     finally { btn.disabled = false; }
   }
 
@@ -83,12 +52,12 @@
       const res = await api('POST', '/auth/register', data);
       form.reset(); form.classList.remove('was-validated');
       await startSession(res);
-    } catch (err) { localStorage.removeItem(TOKEN_KEY); box.textContent = err.message; box.classList.remove('d-none'); }
+    } catch (err) { box.textContent = err.message; box.classList.remove('d-none'); }
     finally { btn.disabled = false; }
   }
 
   function logout(msg){
-    localStorage.removeItem(TOKEN_KEY); localStorage.removeItem('rc_role');
+    sessionUserId = null;
     [appts, histData, doctors, hospitals].forEach(a => a.splice(0, a.length));
     Object.keys(takenCache).forEach(k => delete takenCache[k]);
     favs.clear(); prof = blankProf(); prEditing = false;
@@ -97,15 +66,6 @@
     setLang(L_());
     showView('login');
     showLoginError(typeof msg === 'string' ? msg : '');
-  }
-
-  async function resumeSession(){                      // stay logged in after a page refresh
-    if (!localStorage.getItem(TOKEN_KEY)) return;
-    try {
-      const m = await api('GET', '/me');
-      if (m.user.role !== 'patient') throw new Error('not a patient');
-      await loadAll(); setLang(L_()); enterApp('dash');
-    } catch (err) { localStorage.removeItem(TOKEN_KEY); }
   }
 
   async function confirmBooking(btn){

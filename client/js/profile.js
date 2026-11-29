@@ -1,5 +1,5 @@
   // =====================================================
-  //  PROFILE: view, edit, save (kept in localStorage)
+  //  PROFILE: view, edit, save
   // =====================================================
   let prof = blankProf(), prEditing = false;
   const pname = (l, p) => p.name;

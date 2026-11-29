@@ -69,8 +69,6 @@
   const tpCats = [['all','tpAll'], ['hygiene','tpHyg'], ['nutrition','tpNut'], ['mother','tpMom'], ['seasonal','tpSea'], ['life','tpLife'], ['saved','tpSaved']];
   let tpTab = 'all', tpQ = '';
   let tpSaved = new Set();
-  try { tpSaved = new Set(JSON.parse(localStorage.getItem('rc_saved_tips') || '[]')); } catch (err) {}
-  const tpPersist = () => { try { localStorage.setItem('rc_saved_tips', JSON.stringify([...tpSaved])); } catch (err) {} };
   const tpCatKey = {hygiene:'tpHyg', nutrition:'tpNut', mother:'tpMom', seasonal:'tpSea', life:'tpLife'};
 
   function renderTips(l){
@@ -122,7 +120,7 @@
     if ((el = e.target.closest('[data-tptab]')))      { tpTab = el.dataset.tptab; renderTips(L_()); }
     else if ((el = e.target.closest('[data-tsave]'))) {
       const id = +el.dataset.tsave; tpSaved.has(id) ? tpSaved.delete(id) : tpSaved.add(id);
-      tpPersist(); renderTips(L_());
+      renderTips(L_());
     }
     else if ((el = e.target.closest('[data-tid]')))   openTip(+el.dataset.tid);
     else if (e.target.closest('[data-tdoc]')) {

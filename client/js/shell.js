@@ -49,7 +49,6 @@
     renderAppt(l);
     renderTips(l);
     renderProf(l);
-    localStorage.setItem('rc_lang', l);
   }
   sel.addEventListener('change', () => setLang(sel.value));
   sel2.addEventListener('change', () => setLang(sel2.value));
